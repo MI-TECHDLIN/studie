@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:studie/screens/splashscreen.dart';
+import 'package:studie/screens/splash/splashscreen.dart';
 
 void main() {
   runApp(studie());
@@ -10,6 +10,6 @@ class studie extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Splashscreen();
+    return MaterialApp(debugShowCheckedModeBanner: false, home: Splashscreen());
   }
 }
