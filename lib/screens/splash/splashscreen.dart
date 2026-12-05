@@ -12,7 +12,7 @@ class Splashscreen extends StatefulWidget {
 }
 
 class _SplashscreenState extends State<Splashscreen> {
-  ValueNotifier<double> duration = ValueNotifier(5);
+  ValueNotifier<double> duration = ValueNotifier(3);
   Timer? timer;
   void countDown() {
     timer?.cancel();
@@ -67,15 +67,31 @@ class _SplashscreenState extends State<Splashscreen> {
 
             Container(
               margin: EdgeInsets.only(top: 100),
-              child: SimpleCircularProgressBar(
-                size: 40,
-                maxValue: 20,
-                valueNotifier: duration,
-                backStrokeWidth: 8,
-                progressStrokeWidth: 8,
-                backColor: Color(0x235B6172),
-                progressColors: [Color(0xff3457D5)],
-                animationDuration: 1,
+              child: Column(
+                children: [
+                  SimpleCircularProgressBar(
+                    size: 40,
+                    maxValue: 20,
+                    valueNotifier: duration,
+                    backStrokeWidth: 6,
+                    progressStrokeWidth: 6,
+                    backColor: Color(0x235B6172),
+                    progressColors: [Color(0xff3457D5)],
+                    animationDuration: 1,
+                  ),
+
+                  Container(
+                    margin: EdgeInsets.only(top: 20),
+                    child: Text(
+                      'CHECKING YOUR SESSION...',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 18,
+                        fontWeight: FontWeight.w300,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
