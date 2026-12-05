@@ -51,6 +51,31 @@ class LoginScreen extends StatelessWidget {
                 ],
               ),
             ),
+
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 30, vertical: 150),
+              height: 48,
+              width: 343,
+              child: ElevatedButton(
+                style: ButtonStyle(
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadiusGeometry.circular(14),
+                    ),
+                  ),
+                  backgroundColor: WidgetStatePropertyAll(Color(0xff3457D5)),
+                ),
+                onPressed: null,
+                child: Text(
+                  'Log in',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
