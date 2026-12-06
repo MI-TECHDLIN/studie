@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:studie/screens/auth/components/reusable_form.dart';
+import 'package:studie/screens/auth/signup_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const new({super.key});
@@ -94,12 +95,18 @@ class LoginScreen extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: 10),
-                        Text(
-                          'Register',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                            color: Color(0xff3457D5),
+                        GestureDetector(
+                          onTap: () => Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(builder: (c) => SignupScreen()),
+                          ),
+                          child: Text(
+                            'Register',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                              color: Color(0xff3457D5),
+                            ),
                           ),
                         ),
                       ],
