@@ -53,27 +53,59 @@ class LoginScreen extends StatelessWidget {
             ),
 
             Container(
-              margin: EdgeInsets.symmetric(horizontal: 30, vertical: 150),
-              height: 48,
+              margin: EdgeInsets.symmetric(horizontal: 30, vertical: 100),
+              height: 120,
               width: 343,
-              child: ElevatedButton(
-                style: ButtonStyle(
-                  shape: WidgetStatePropertyAll(
-                    RoundedRectangleBorder(
-                      borderRadius: BorderRadiusGeometry.circular(14),
+              // color: Colors.amberAccent,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ElevatedButton(
+                    style: ButtonStyle(
+                      shape: WidgetStatePropertyAll(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadiusGeometry.circular(14),
+                        ),
+                      ),
+                      backgroundColor: WidgetStatePropertyAll(
+                        Color(0xff3457D5),
+                      ),
+                    ),
+                    onPressed: null,
+                    child: Text(
+                      'Log in',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
-                  backgroundColor: WidgetStatePropertyAll(Color(0xff3457D5)),
-                ),
-                onPressed: null,
-                child: Text(
-                  'Log in',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                  Container(
+                    margin: EdgeInsets.only(top: 30),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'New to Studie?',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w300,
+                            fontSize: 16,
+                          ),
+                        ),
+                        SizedBox(width: 10),
+                        Text(
+                          'Register',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                            color: Color(0xff3457D5),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                ],
               ),
             ),
           ],
