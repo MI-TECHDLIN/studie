@@ -3,6 +3,11 @@ import 'package:studie/screens/home/components/libary%20_card.dart';
 
 class LibraryScreen extends StatelessWidget {
   String getstate(process_state? state) {
+    '''
+this is help users understand the context state,
+it converts and enum to string 
+
+''';
     if (state == process_state.ready) return 'Ready';
     if (state == process_state.processing) return 'Processing';
     if (state == process_state.failed) return 'Failed';

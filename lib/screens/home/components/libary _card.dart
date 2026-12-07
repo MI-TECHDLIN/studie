@@ -8,6 +8,9 @@ class Reusbale_libcard extends StatelessWidget {
   String state;
 
   Color txtcolor(String state) {
+    '''
+conversion for text color thorugh the context state
+''';
     switch (state) {
       case 'Ready':
         return Color(0xff2E7D32);
@@ -21,6 +24,9 @@ class Reusbale_libcard extends StatelessWidget {
   }
 
   Color bgtxtcolor(String state) {
+    '''
+conversion for backgound text color throught the context state
+''';
     switch (state) {
       case 'Ready':
         return Color(0x192E7D32);
