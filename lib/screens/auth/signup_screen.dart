@@ -2,8 +2,48 @@ import 'package:flutter/material.dart';
 import 'package:studie/screens/auth/components/reusable_form.dart';
 import 'package:studie/screens/auth/login_screen.dart';
 
-class SignupScreen extends StatelessWidget {
-  const new({super.key});
+class SignupScreen extends StatefulWidget {
+  new({super.key});
+
+  @override
+  State<SignupScreen> createState() => _SignupScreenState();
+}
+
+class _SignupScreenState extends State<SignupScreen> {
+  final _formgenerickey = GlobalKey<FormState>();
+  final _emailcontrol = TextEditingController();
+  final _passwordcontoller = TextEditingController();
+  final _confirmpasswordcontrol = TextEditingController();
+
+  void _submitbtn() {
+    '''
+form validator for empty forms 
+''';
+    if (!_formgenerickey.currentState!.validate()) {
+      return;
+    }
+
+if ( _confirmpasswordcontrol != _passwordcontoller){
+  return print(
+    'invalid password'
+  )
+}
+    final email = _emailcontrol.text;
+    final password = _passwordcontoller.text;
+    final confirmpassword = _confirmpasswordcontrol.text;
+  }
+
+  bool _isloading = false;
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    _emailcontrol.dispose();
+
+    _passwordcontoller.dispose();
+
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,11 +86,44 @@ class SignupScreen extends StatelessWidget {
               margin: EdgeInsets.only(top: 30),
               child: Column(
                 children: [
-                  Reusableform(label: 'Email'),
+                  Reusableform(
+                  controller: _emailcontrol,
+                  validator: (value){
+if (!value!.contains('@gmail.com')){
+  return
+  'wrong email e.g abc@gmail.com';
+}
+if (value== null     || value.isEmpty){
+  return 'Email required';
+}
+
+return null;
+                  },
+                                      label: 'Email'),
+
                   SizedBox(height: 20),
-                  Reusableform(label: 'Password'),
+                  Reusableform(
+                    hiddentext: true,
+                    controller: _passwordcontoller,
+                    validator: (pass){
+                      if (pass!.length <= 7){
+                        return  'Password should be atleast 8 characters';
+                      }
+return null;
+
+                    },
+                    label: 'Password'),
                   SizedBox(height: 15),
-                  Reusableform(label: 'Confirm Password'),
+                  Reusableform(
+                    controller: _confirmpasswordcontrol,
+                    hiddentext: true ,
+
+                    validator: (confirm){
+                      if(confirm != _passwordcontoller){
+                        return "this is password doesn/'t match";
+                      }
+                    },
+                    label: 'Confirm Password'),
                 ],
               ),
             ),
