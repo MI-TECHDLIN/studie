@@ -31,9 +31,9 @@ class Reusableform extends StatelessWidget {
               border: Border.all(color: Color(0xffDADDE6)),
               borderRadius: BorderRadius.circular(16),
             ),
-            child: TextField(
+            child: TextFormField(
               controller: controller,
-
+              validator: validator,
               obscureText: hiddentext,
               keyboardType: Keyboardtype,
               decoration: InputDecoration(

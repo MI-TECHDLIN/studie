@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:studie/screens/auth/signup_screen.dart';
 import 'package:studie/screens/home/components/navbar.dart';
 import 'package:studie/screens/splash/splashscreen.dart';
 
@@ -11,6 +12,6 @@ class studie extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: navbar());
+    return MaterialApp(debugShowCheckedModeBanner: false, home: SignupScreen());
   }
 }
