@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
 
 class Reusableform extends StatelessWidget {
-  Reusableform({required this.label});
+  const Reusableform({
+    required this.label,
+    this.Keyboardtype = TextInputType.text,
+    required this.controller,
+    this.hiddentext = false,
+    required this.validator,
+  });
 
-  String label;
+  final String label;
+  final TextEditingController controller;
+  final bool hiddentext;
+  final TextInputType Keyboardtype;
+  final String? Function(String?) validator;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +32,12 @@ class Reusableform extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
             ),
             child: TextField(
+              controller: controller,
+
+              obscureText: hiddentext,
+              keyboardType: Keyboardtype,
               decoration: InputDecoration(
+                hintText: 'Enter $label',
                 border: OutlineInputBorder(borderSide: BorderSide.none),
               ),
             ),
