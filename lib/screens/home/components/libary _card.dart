@@ -25,7 +25,7 @@ conversion for text color thorugh the context state
 
   Color bgtxtcolor(String state) {
     '''
-conversion for backgound text color throught the context state
+conversion for backgound text color throught the context states
 ''';
     switch (state) {
       case 'Ready':

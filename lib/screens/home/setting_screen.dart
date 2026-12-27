@@ -5,6 +5,29 @@ class SettingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text('lol')));
+    return Scaffold(
+      appBar: AppBar(
+        leadingWidth: 200,
+        leading: Container(
+          margin: EdgeInsets.only(left: 20),
+          child: Text(
+            'Settings',
+            style: TextStyle(
+              fontSize: 25,
+              fontFamily: 'Roboto',
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ),
+      body: Center(
+        child: Column(
+          children: [Container(child: Column(children: [
+      
+    ],
+  ))],
+        ),
+      ),
+    );
   }
 }
