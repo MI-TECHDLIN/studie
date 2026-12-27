@@ -120,7 +120,7 @@ form validator for empty forms
 
                         validator: (confirm) {
                           if (confirm != _passwordcontoller) {
-                            return "this is password doesn/'t match";
+                            return "this is password does not match";
                           }
 
                           return null;

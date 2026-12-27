@@ -21,15 +21,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
     final email = _emailcontoller.text;
     final password = _passwordContorller;
-
-    void _submituserform() {
-      if (!_formgenerickey.currentState!.validate()) {
-        return;
-      }
-
-      final email = _emailcontoller.text;
-      final password = _passwordContorller.text;
-    }
   }
 
   @override
@@ -53,8 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       ),
       body: SafeArea(
-        child: Form(
-          key: _formgenerickey,
+        child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -82,52 +72,57 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ),
               ),
-              Container(
-                margin: EdgeInsets.only(top: 30),
-                child: Column(
-                  children: [
-                    Reusableform(
-                      controller: _emailcontoller,
-                      Keyboardtype: TextInputType.emailAddress,
-                      validator: (emailinput) {
-                        '''
+              Form(
+                key: _formgenerickey,
+                child: Container(
+                  margin: EdgeInsets.only(top: 30),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Reusableform(
+                          controller: _emailcontoller,
+                          Keyboardtype: TextInputType.emailAddress,
+                          validator: (emailinput) {
+                            '''
 
 this is helps to validate the form for email address 
 ''';
-                        if (emailinput == null) {
-                          return 'Email is Required';
-                        }
-                        if (!emailinput.contains('@') &&
-                            !emailinput.contains('gmail.com')) {
-                          return 'Enter a valid email';
-                        }
+                            if (emailinput == null) {
+                              return 'Email is Required';
+                            }
+                            if (!emailinput.contains('@') &&
+                                !emailinput.contains('gmail.com')) {
+                              return 'Enter a valid email';
+                            }
 
-                        return null;
-                      },
-                      label: 'Email',
-                    ),
-                    SizedBox(height: 20),
-                    Reusableform(
-                      controller: _passwordContorller,
-                      hiddentext: true,
-                      validator: (passwordinput) {
-                        '''
+                            return null;
+                          },
+                          label: 'Email',
+                        ),
+                        SizedBox(height: 20),
+                        Reusableform(
+                          controller: _passwordContorller,
+                          hiddentext: true,
+                          validator: (passwordinput) {
+                            '''
 
 this helps to validate the form for passwords input 
 ''';
-                        if (passwordinput == null) {
-                          return 'Password is required';
-                        }
+                            if (passwordinput == null) {
+                              return 'Password is required';
+                            }
 
-                        if (passwordinput.length <= 7) {
-                          return "Password must be at least 8 characters";
-                        }
+                            if (passwordinput.length <= 7) {
+                              return "Password must be at least 8 characters";
+                            }
 
-                        return null;
-                      },
-                      label: 'Password',
+                            return null;
+                          },
+                          label: 'Password',
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
 
