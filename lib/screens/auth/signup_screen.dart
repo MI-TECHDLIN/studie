@@ -14,21 +14,42 @@ class _SignupScreenState extends State<SignupScreen> {
   final _emailcontrol = TextEditingController();
   final _passwordcontoller = TextEditingController();
   final _confirmpasswordcontrol = TextEditingController();
-  final _fullname =TextEditingController(); 
+  final _fullname = TextEditingController();
   AuthService _auth = AuthService();
-  void _submitbtn() {
-    '''
-form validator for empty forms 
-''';
+  Future<void> _submitbtn() async {
+    //form validator for empty forms
     if (!_formgenerickey.currentState!.validate()) {
       return;
     }
-final fullname= _fullname.text;
+
+    setState(() {
+      _isloading = true;
+    });
+
+    final fullname = _fullname.text;
     final email = _emailcontrol.text;
     final password = _passwordcontoller.text;
     final confirmpassword = _confirmpasswordcontrol.text;
-
-  _auth.signup(fullname: fullname, emailaddress: emailaddress, password: password)
+    if (password != confirmpassword) return;
+    try {
+      final response = await _auth.signup(
+        fullname: fullname,
+        emailaddress: email,
+        password: password,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger(
+        child: const SnackBar(content: Text('Account created successfully!')),
+      );
+      print(response.statusCode);
+    } catch (e) {
+      ScaffoldMessenger(child: SnackBar(content: Text(e.toString())));
+      print(e);
+    } finally {
+      setState(() {
+        _isloading = false;
+      });
+    }
   }
 
   bool _isloading = false;
@@ -155,15 +176,17 @@ final fullname= _fullname.text;
                           ),
                         ),
                       ),
-                      onPressed: _submitbtn,
-                      child: Text(
-                        'Sign up',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      onPressed: _isloading ? null : _submitbtn,
+                      child: _isloading
+                          ? CircularProgressIndicator()
+                          : Text(
+                              'Sign up',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
                   ],
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:studie/screens/auth/components/reusable_form.dart';
 import 'package:studie/screens/auth/signup_screen.dart';
+import 'package:studie/services/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const new({super.key});
@@ -13,14 +14,35 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formgenerickey = GlobalKey<FormState>();
   final _emailcontoller = TextEditingController();
   final _passwordContorller = TextEditingController();
-
+  AuthService _log_auth = AuthService();
   bool _isloading = false;
-  void _submitfrom() {
+  Future<void> _login() async {
     if (!_formgenerickey.currentState!.validate()) {
       return;
     }
+
+    if (!mounted) return;
+    setState(() {
+      _isloading = true;
+    });
+
     final email = _emailcontoller.text;
-    final password = _passwordContorller;
+    final password = _passwordContorller.text;
+    try {
+      var response = await _log_auth.login(email: email, password: password);
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('login successfully')));
+    } catch (e) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isloading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -145,15 +167,17 @@ this helps to validate the form for passwords input
                           Color(0xff3457D5),
                         ),
                       ),
-                      onPressed: null,
-                      child: Text(
-                        'Log in',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      onPressed: _isloading ? null : _login,
+                      child: _isloading
+                          ? CircularProgressIndicator()
+                          : Text(
+                              'Log in',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
                     Container(
                       margin: EdgeInsets.only(top: 30),
