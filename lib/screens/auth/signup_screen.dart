@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:studie/screens/auth/components/reusable_form.dart';
 import 'package:studie/screens/auth/login_screen.dart';
+import 'package:studie/services/auth_service.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -13,7 +14,8 @@ class _SignupScreenState extends State<SignupScreen> {
   final _emailcontrol = TextEditingController();
   final _passwordcontoller = TextEditingController();
   final _confirmpasswordcontrol = TextEditingController();
-
+  final _fullname =TextEditingController(); 
+  AuthService _auth = AuthService();
   void _submitbtn() {
     '''
 form validator for empty forms 
@@ -21,10 +23,12 @@ form validator for empty forms
     if (!_formgenerickey.currentState!.validate()) {
       return;
     }
-
+final fullname= _fullname.text;
     final email = _emailcontrol.text;
     final password = _passwordcontoller.text;
     final confirmpassword = _confirmpasswordcontrol.text;
+
+  _auth.signup(fullname: fullname, emailaddress: emailaddress, password: password)
   }
 
   bool _isloading = false;
